@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOBILE STORE</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <h1>MOBILE STORE</h1>
+        <p>Премиум смартфоны в Молодечно</p>
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#about">О нас</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Поиск смартфонов...">
+        </div>
+    </header>
+    <!-- Главный контент -->
+    <main class="container">
+        <!-- Секция приветствия -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h2>Добро пожаловать в MOBILE STORE</h2>
+                <p>Лучшие смартфоны с гарантией 12 месяцев и бесплатной доставкой по Молодечно</p>
+                <a href="#catalog" class="btn btn-primary btn-large">Перейти в каталог</a>
+            </div>
+        </section>
+
+        
+    <!-- Каталог -->
+    <section id="catalog" class="catalog-section">
+        <h2>Каталог смартфонов</h2>
+          <div id="productsContainer">
+            <!-- Сюда JS вставит карточки -->
+        </div>
+    </section>
+            
+            <!-- Фильтры и сортировка -->
+            <div class="filters-container">
+                <div class="filters-row">
+                    <div class="search-filter">
+                        <input type="text" id="searchFilter" placeholder="Поиск по названию...">
+                        <button class="filter-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="sort-filter">
+                        <select id="sortSelect">
+                            <option value="default">Сортировать по</option>
+                            <option value="price_asc">Сначала дешевле</option>
+                            <option value="price_desc">Сначала дороже</option>
+                            <option value="brand">По брендам</option>
+                            <option value="availability">По наличию</option>
+                            <option value="name">По названию</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-filter" id="filterToggle">
+                        <i class="fas fa-filter"></i> Фильтры
+                    </button>
+                </div>
+                
+                <!-- Расширенные фильтры -->
+                <div class="advanced-filters" id="advancedFilters">
+                    <div class="filter-group">
+                        <h4>Цена, ₽</h4>
+                        <div class="price-range">
+                            <div class="price-slider">
+                                <input type="range" id="priceRange" min="0" max="5000" value="5000">
+                            </div>
+                            <div class="price-values">
+                                <span id="minPrice">0</span> ₽ - <span id="maxPrice">5000</span> ₽
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Бренд</h4>
+                        <div class="brand-filters">
+                            <label><input type="checkbox" value="apple" checked> Apple</label>
+                            <label><input type="checkbox" value="samsung" checked> Samsung</label>
+                            <label><input type="checkbox" value="xiaomi" checked> Xiaomi</label>
+                            <label><input type="checkbox" value="google" checked> Google</label>
+                            <label><input type="checkbox" value="poco" checked> Poco</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Память</h4>
+                        <div class="memory-filters">
+                            <label><input type="checkbox" value="64"> 64 ГБ</label>
+                            <label><input type="checkbox" value="128"> 128 ГБ</label>
+                            <label><input type="checkbox" value="256"> 256 ГБ</label>
+                            <label><input type="checkbox" value="512"> 512 ГБ</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Наличие</h4>
+                        <div class="availability-filters">
+                            <label><input type="checkbox" value="in_stock" checked> В наличии</label>
+                            <label><input type="checkbox" value="limited"> Мало в наличии</label>
+                            <label><input type="checkbox" value="out_of_stock"> Нет в наличии</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button class="btn btn-secondary" id="applyFilters">Применить</button>
+                        <button class="btn btn-outline" id="resetFilters">Сбросить</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Контейнер для карточек -->
+            <div class="products-container" id="productsContainer">
+                <!-- Карточки будут загружены через JavaScript -->
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Загрузка товаров...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция о нас -->
+        <section id="about" class="about-section">
+            <h2 class="section-title">О нашем магазине</h2>
+            <div class="about-content">
+                <div class="about-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Гарантия 12 месяцев</h3>
+                        <p>На все товары официальная гарантия производителя</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Полная проверка</h3>
+                        <p>Каждый телефон проходит 10-этапную диагностику</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Бесплатная доставка</h3>
+                        <p>По Молодечно в день заказа при наличии товара</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Возврат 14 дней</h3>
+                        <p>Возврат товара в течение 14 дней без вопросов</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция контактов -->
+        <section id="contacts" class="contacts-section">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>Молодечно, ул. Космонавтов, 23, кв. 104</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p>+375 (33) 637-85-03</p>
+                            <button class="btn-call">Позвонить</button>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+375 (33) 637-85-03</p>
+                            <button class="btn-whatsapp">Написать в WhatsApp</button>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Часы работы</h4>
+                            <p>Пн-Пт: 10:00-20:00</p>
+                            <p>Сб-Вс: 11:00-18:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Оставьте заявку</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="tel" placeholder="Ваш телефон" required>
+                        <input type="email" placeholder="Ваш email" required>
+                        <textarea placeholder="Сообщение" rows="4"></textarea>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Корзина (модальное окно) -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close-btn">&times;</span>
+            <h2>Корзина</h2>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Товары в корзине -->
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Корзина пуста</p>
+                </div>
+            </div>
+            
+            <div class="cart-total">
+                <h3>Итого: <span id="cartTotal">0</span> ₽</h3>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn btn-secondary" id="continueShopping">Продолжить покупки</button>
+                <button class="btn btn-primary" id="checkoutBtn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно оформления заказа -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <span class="close-btn">&times;</span>
+            <h2>Оформление заказа</h2>
+            
+            <div class="checkout-content">
+                <div class="order-summary">
+                    <h3>Ваш заказ</h3>
+                    <div id="orderItems"></div>
+                    <div class="order-total">
+                        <h4>Итого: <span id="orderTotal">0</span> ₽</h4>
+                    </div>
+                </div>
+                
+                <form id="checkoutForm">
+                    <h3>Данные для заказа</h3>
+                    <input type="text" placeholder="Фамилия Имя Отчество" required>
+                    <input type="tel" placeholder="Номер телефона" required>
+                    <input type="email" placeholder="Email" required>
+                    
+                    <div class="form-group">
+                        <h4>Способ доставки</h4>
+                        <label>
+                            <input type="radio" name="delivery" value="pickup" checked>
+                            Самовывоз из магазина
+                        </label>
+                        <label>
+                            <input type="radio" name="delivery" value="delivery">
+                            Доставка по Молодечно (бесплатно)
+                        </label>
+                    </div>
+                    
+                    <div class="delivery-address" id="deliveryAddress" style="display: none;">
+                        <input type="text" placeholder="Улица, дом, квартира">
+                        <input type="text" placeholder="Комментарий для курьера">
+                    </div>
+                    
+                    <div class="form-group">
+                        <h4>Способ оплаты</h4>
+                        <label>
+                            <input type="radio" name="payment" value="cash" checked>
+                            Наличными при получении
+                        </label>
+                        <label>
+                            <input type="radio" name="payment" value="card">
+                            Картой онлайн
+                        </label>
+                        <label>
+                            <input type="radio" name="payment" value="card_receipt">
+                            Картой при получении
+                        </label>
+                    </div>
+                    
+                    <textarea placeholder="Комментарий к заказу" rows="3"></textarea>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="backToCart">Назад в корзину</button>
+                        <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подтверждения заказа -->
+    <div id="orderConfirmModal" class="modal">
+        <div class="modal-content confirm-modal">
+            <div class="confirm-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Заказ оформлен!</h2>
+            <p>Ваш заказ №<span id="orderNumber">000001</span> успешно оформлен</p>
+            <p>Мы свяжемся с вами в течение 15 минут для подтверждения</p>
+            <div class="order-details" id="orderDetails"></div>
+            <button class="btn btn-primary" id="closeConfirmModal">Отлично!</button>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2972/2972425.png" alt="MOBILE STORE">
+                    </div>
+                    <div>
+                        <h3>MOBILE STORE</h3>
+                        <p>Магазин смартфонов в Молодечно</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Категории</h4>
+                        <a href="#catalog">iPhone</a>
+                        <a href="#catalog">Samsung</a>
+                        <a href="#catalog">Xiaomi</a>
+                        <a href="#catalog">Аксессуары</a>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Информация</h4>
+                        <a href="#">Доставка и оплата</a>
+                        <a href="#">Гарантия</a>
+                        <a href="#">Возврат</a>
+                        <a href="#">Конфиденциальность</a>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Контакты</h4>
+                        <p>+375 (33) 637-85-03</p>
+                        <p>Молодечно, ул. Космонавтов, 23</p>
+                        <p>Ежедневно 10:00-20:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MOBILE STORE. Все права защищены.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <button id="scrollTopBtn" class="scroll-top-btn">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Кнопка WhatsApp -->
+    <a href="https://wa.me/375336378503" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="./assets/js/script.js"></script>
+</body>
+</html

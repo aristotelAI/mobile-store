@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ успешно оформлен - MOBILE STORE</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <div class="logo-img">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2972/2972425.png" alt="MOBILE STORE">
+                        </div>
+                        <div class="logo-text">
+                            <h1>MOBILE STORE</h1>
+                            <p>Премиум смартфоны в Молодечно</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="min-height: 70vh;">
+        <div class="success-container" style="text-align: center; padding: 80px 20px;">
+            <div class="success-icon" style="font-size: 100px; color: #4CAF50; margin-bottom: 30px;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Заказ успешно оформлен!</h1>
+            
+            <div class="order-info" style="background: var(--card-bg); border-radius: 20px; padding: 30px; max-width: 500px; margin: 0 auto 30px;">
+                <h3 style="margin-bottom: 20px;">Информация о заказе</h3>
+                <p><strong>Номер заказа:</strong> <span id="orderId">Загрузка...</span></p>
+                <p><strong>Статус:</strong> <span class="status-paid" style="color: #4CAF50;">Принят в обработку</span></p>
+                <p><strong>Сумма:</strong> <span id="orderAmount">Загрузка...</span> ₽</p>
+                <p><strong>Дата:</strong> <span id="orderDate">Загрузка...</span></p>
+            </div>
+            
+            <p style="color: var(--gray); margin-bottom: 30px;">
+                Мы отправили информацию о заказе на ваш email.<br>
+                Наш менеджер свяжется с вами для подтверждения в течение 15 минут.
+            </p>
+            
+            <div class="success-actions" style="display: flex; gap: 15px; justify-content: center;">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <a href="index.html#catalog" class="btn btn-outline">
+                    <i class="fas fa-shopping-cart"></i> Продолжить покупки
+                </a>
+            </div>
+            
+            <div class="support-info" style="margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--card-border);">
+                <h4 style="margin-bottom: 15px;">Нужна помощь?</h4>
+                <p style="color: var(--gray); margin-bottom: 10px;">
+                    <i class="fas fa-phone"></i> +375 (33) 637-85-03
+                </p>
+                <p style="color: var(--gray);">
+                    <i class="fab fa-whatsapp"></i> WhatsApp: +375 (33) 637-85-03
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Получаем данные заказа из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('order');
+        const status = urlParams.get('status');
+        
+        if (orderId) {
+            document.getElementById('orderId').textContent = orderId;
+            document.getElementById('orderDate').textContent = new Date().toLocaleString();
+            
+            // Загружаем информацию о заказе
+            async function loadOrderInfo() {
+                try {
+                    // В реальном проекте здесь был бы запрос к API
+                    const orderAmount = localStorage.getItem('lastOrderAmount') || '0';
+                    document.getElementById('orderAmount').textContent = orderAmount;
+                    
+                    // Очищаем корзину
+                    localStorage.removeItem('cart');
+                    localStorage.removeItem('lastOrderAmount');
+                    
+                } catch (error) {
+                    console.error('Error loading order:', error);
+                }
+            }
+            
+            loadOrderInfo();
+            
+            // Обновляем статус если пришел из платежной системы
+            if (status === 'success') {
+                document.querySelector('.status-paid').textContent = 'Оплачено';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOBILE STORE - Страница товара</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                        <div class="logo-img">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2972/2972425.png" alt="MOBILE STORE">
+                        </div>
+                        <div class="logo-text">
+                            <h1>MOBILE STORE</h1>
+                            <p>Премиум смартфоны в Молодечно</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-container">
+                        <input type="text" id="globalSearch" placeholder="Поиск смартфонов...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="header-buttons">
+                        <button id="cartBtn" class="cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </button>
+                        <button id="whatsappBtn" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                        <button id="callBtn" class="call-btn">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="index.html#catalog" class="nav-link">Каталог</a>
+                <a href="index.html#about" class="nav-link">О нас</a>
+                <a href="index.html#contacts" class="nav-link">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs container">
+        <a href="index.html">Главная</a>
+        <span>/</span>
+        <a href="index.html#catalog">Каталог</a>
+        <span>/</span>
+        <span id="productBreadcrumb">Товар</span>
+    </div>
+
+    <!-- Основной контент товара -->
+    <main class="container">
+        <div class="product-page" id="productPage">
+            <!-- Контент будет загружен через JavaScript -->
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Загрузка информации о товаре...</p>
+            </div>
+        </div>
+        
+        <!-- Похожие товары -->
+        <section class="related-products">
+            <h2 class="section-title">Похожие товары</h2>
+            <div class="related-container" id="relatedProducts">
+                <!-- Похожие товары будут загружены через JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Корзина (модальное окно) -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close-btn">&times;</span>
+            <h2>Корзина</h2>
+            
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Корзина пуста</p>
+                </div>
+            </div>
+            
+            <div class="cart-total">
+                <h3>Итого: <span id="cartTotal">0</span> ₽</h3>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn btn-secondary" id="continueShopping">Продолжить покупки</button>
+                <button class="btn btn-primary" id="checkoutBtn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно оформления заказа -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <span class="close-btn">&times;</span>
+            <h2>Оформление заказа</h2>
+            
+            <div class="checkout-content">
+                <div class="order-summary">
+                    <h3>Ваш заказ</h3>
+                    <div id="orderItems"></div>
+                    <div class="order-total">
+                        <h4>Итого: <span id="orderTotal">0</span> ₽</h4>
+                    </div>
+                </div>
+                
+                <form id="checkoutForm">
+                    <h3>Данные для заказа</h3>
+                    <input type="text" placeholder="Фамилия Имя Отчество" required>
+                    <input type="tel" placeholder="Номер телефона" required>
+                    <input type="email" placeholder="Email" required>
+                    
+                    <div class="form-group">
+                        <h4>Способ доставки</h4>
+                        <label>
+                            <input type="radio" name="delivery" value="pickup" checked>
+                            Самовывоз из магазина
+                        </label>
+                        <label>
+                            <input type="radio" name="delivery" value="delivery">
+                            Доставка по Молодечно (бесплатно)
+                        </label>
+                    </div>
+                    
+                    <div class="delivery-address" id="deliveryAddress" style="display: none;">
+                        <input type="text" placeholder="Улица, дом, квартира">
+                        <input type="text" placeholder="Комментарий для курьера">
+                    </div>
+                    
+                    <div class="form-group">
+                        <h4>Способ оплаты</h4>
+                        <label>
+                            <input type="radio" name="payment" value="cash" checked>
+                            Наличными при получении
+                        </label>
+                        <label>
+                            <input type="radio" name="payment" value="card">
+                            Картой онлайн
+                        </label>
+                        <label>
+                            <input type="radio" name="payment" value="card_receipt">
+                            Картой при получении
+                        </label>
+                    </div>
+                    
+                    <textarea placeholder="Комментарий к заказу" rows="3"></textarea>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="backToCart">Назад в корзину</button>
+                        <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подтверждения заказа -->
+    <div id="orderConfirmModal" class="modal">
+        <div class="modal-content confirm-modal">
+            <div class="confirm-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Заказ оформлен!</h2>
+            <p>Ваш заказ №<span id="orderNumber">000001</span> успешно оформлен</p>
+            <p>Мы свяжемся с вами в течение 15 минут для подтверждения</p>
+            <div class="order-details" id="orderDetails"></div>
+            <button class="btn btn-primary" id="closeConfirmModal">Отлично!</button>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2972/2972425.png" alt="MOBILE STORE">
+                    </div>
+                    <div>
+                        <h3>MOBILE STORE</h3>
+                        <p>Магазин смартфонов в Молодечно</p>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Категории</h4>
+                        <a href="index.html#catalog">iPhone</a>
+                        <a href="index.html#catalog">Samsung</a>
+                        <a href="index.html#catalog">Xiaomi</a>
+                        <a href="index.html#catalog">Аксессуары</a>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Информация</h4>
+                        <a href="#">Доставка и оплата</a>
+                        <a href="#">Гарантия</a>
+                        <a href="#">Возврат</a>
+                        <a href="#">Конфиденциальность</a>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Контакты</h4>
+                        <p>+375 (33) 637-85-03</p>
+                        <p>Молодечно, ул. Космонавтов, 23</p>
+                        <p>Ежедневно 10:00-20:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MOBILE STORE. Все права защищены.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <button id="scrollTopBtn" class="scroll-top-btn">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Кнопка WhatsApp -->
+    <a href="https://wa.me/375336378503" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+<script src="product.js"></script>
+</body>
+</html>
